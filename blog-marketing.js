@@ -170,7 +170,7 @@
     // After 2nd h2
     const ctaMessages = [
       { icon: '🎓', title: 'Aprenda mais sobre esse tema', text: 'Aulas interativas e gratuitas na Escola Liberal', btn: 'Ver Aulas' },
-      { icon: '🧠', title: 'Quer dominar esse assunto?', text: '1.940 aulas em 31 disciplinas, 100% grátis', btn: 'Começar Agora' },
+      { icon: '🧠', title: 'Quer dominar esse assunto?', text: '2.000 aulas em 32 disciplinas, 100% grátis', btn: 'Começar Agora' },
       { icon: '📚', title: 'Conteúdo exclusivo te esperando', text: 'Quizzes, gamificação e certificados', btn: 'Acessar Grátis' }
     ];
     const msg = ctaMessages[Math.floor(Math.random() * ctaMessages.length)];
@@ -207,7 +207,7 @@
       <div class="el-logo-mark">EL</div>
       <span class="el-banner-badge"><span class="dot"></span> 100% Gratuito</span>
       <h3>A Educação que a Escola Deveria Ter Dado</h3>
-      <p>1.940 aulas interativas em 31 disciplinas. Gamificação, quizzes, certificados. Funciona offline.</p>
+      <p>2.000 aulas interativas em 32 disciplinas. Gamificação, quizzes, certificados. Funciona offline.</p>
       <div class="el-live-counter"><span class="el-live-dot"></span><span class="el-live-num">${liveCount}</span> pessoas estudando agora</div>
       <div class="el-btn-row">
         <a href="${APP_URL}" class="el-btn">Começar Gratuitamente →</a>
@@ -295,7 +295,7 @@
   // ── 7. Ticker Strip ──
   function initTicker() {
     const items = [
-      '31 Disciplinas', '1.940 Aulas Interativas', '100% Gratuito',
+      '31 Disciplinas', '2.000 Aulas Interativas', '100% Gratuito',
       'Funciona Offline', 'Gamificação Completa', 'Quizzes em Cada Aula',
       'Para Adultos 18+', 'Certificados Digitais', 'Sem Anúncios'
     ];
@@ -320,7 +320,7 @@
       <span class="el-float-cta-badge">GRÁTIS</span>
       <button class="el-float-cta-close" aria-label="Fechar">✕</button>
       <h4>Escola Liberal</h4>
-      <p>1.940 aulas gratuitas em finanças, filosofia, oratória e mais 28 disciplinas.</p>
+      <p>2.000 aulas gratuitas em finanças, filosofia, oratória e mais 28 disciplinas.</p>
       <a href="${APP_URL}" class="el-btn">Acessar Grátis →</a>
     `);
     document.body.appendChild(float);

@@ -19,8 +19,13 @@ const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
 
-const MOD_INI = 180;
-const MOD_FIM = 193;
+// Faixa de modulos varrida. Sobrescrita por env para reusar a mesma spec em outra disciplina
+// com tabelas e diagramas (ex.: QA_MOD_INI=194 QA_MOD_FIM=199 para `apostas`).
+const MOD_INI = Number(process.env.QA_MOD_INI || 180);
+const MOD_FIM = Number(process.env.QA_MOD_FIM || 193);
+const FAIXA = `mod-${MOD_INI}..${MOD_FIM}`;
+// Guarda de vacuidade: minimo de diagramas que a faixa precisa ter para a medicao valer.
+const MIN_SVG = Number(process.env.QA_MIN_SVG || 20);
 
 const VIEWPORTS = [
   { nome: '320x720  (menor Android)', w: 320, h: 720 },
@@ -38,7 +43,7 @@ const registra = (o) => achados.push(o);
 
 test.describe.configure({ mode: 'serial' });
 
-test.describe('Trader — responsividade e texto escondido', () => {
+test.describe(`Disciplina ${FAIXA} — responsividade e texto escondido`, () => {
   /** @type {import('@playwright/test').Page} */
   let page;
   let aulas = [];
@@ -66,29 +71,29 @@ test.describe('Trader — responsividade e texto escondido', () => {
 
     // No CI o alvo padrao e a producao, que pode ainda nao ter propagado a
     // disciplina. Nesse caso os testes sao pulados em vez de falharem.
-    disciplinaPresente = aulas.length === 140;
+    disciplinaPresente = aulas.length === (MOD_FIM - MOD_INI + 1) * 10;
     if (!disciplinaPresente) {
-      console.log(`[15-trader] disciplina indisponivel nesta URL (${aulas.length} aulas) — testes pulados`);
+      console.log(`[15-trader] ${FAIXA} indisponivel nesta URL (${aulas.length} aulas) — testes pulados`);
     }
   });
 
   test.afterAll(async () => {
     const dir = path.join(__dirname, '..', 'test-results');
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'trader-responsivo.json'), JSON.stringify(achados, null, 2), 'utf8');
+    fs.writeFileSync(path.join(dir, `responsivo-${MOD_INI}-${MOD_FIM}.json`), JSON.stringify(achados, null, 2), 'utf8');
 
     const porTipo = {};
     for (const a of achados) porTipo[a.tipo] = (porTipo[a.tipo] || 0) + 1;
     console.log('\n===== RESUMO DE ACHADOS =====');
     if (!achados.length) console.log('nenhum achado');
     for (const [t, n] of Object.entries(porTipo)) console.log(`${t}: ${n}`);
-    console.log('relatorio completo: qa/test-results/trader-responsivo.json\n');
+    console.log(`relatorio completo: qa/test-results/responsivo-${MOD_INI}-${MOD_FIM}.json\n`);
     await page.close();
   });
 
   for (const vp of VIEWPORTS) {
     test(`viewport ${vp.nome}`, async () => {
-      test.skip(!disciplinaPresente, 'disciplina trader nao disponivel na URL alvo');
+      test.skip(!disciplinaPresente, `${FAIXA} nao disponivel na URL alvo`);
       test.setTimeout(600000);
       const cob = { aulas: 0, elementos: 0, svgs: 0, textosSvg: 0, tabelas: 0, figuras: 0, escalas: [], larguraBody: 0 };
       await page.setViewportSize({ width: vp.w, height: vp.h });
@@ -281,7 +286,7 @@ test.describe('Trader — responsividade e texto escondido', () => {
       expect(cob.larguraBody, 'corpo da aula renderizado').toBeGreaterThan(200);
       expect(cob.escalas.length, 'svgs com matriz de tela valida').toBe(cob.svgs);
       expect(cob.aulas, 'aulas medidas').toBe(aulas.length);
-      expect(cob.svgs, 'svgs medidos').toBeGreaterThan(20);
+      expect(cob.svgs, 'svgs medidos').toBeGreaterThanOrEqual(MIN_SVG);
       for (const c of criticos.slice(0, 8)) {
         console.log(`   X mod-${c.mod} aula ${c.aula} — ${c.tipo}: ${c.detalhe} | ${c.trecho || ''}`);
       }

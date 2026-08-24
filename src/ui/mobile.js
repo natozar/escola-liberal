@@ -196,7 +196,7 @@ function renderDiscGrid(){
     html+=`<div class="disc-grid-card" data-color="${color}" onclick="${mods.length===1?'goMod('+firstIdx+')':'toggleDiscMobile(\''+disc+'\')'}">
       <div class="dg-icon">${d.icon}</div>
       <div class="dg-name">${d.label}</div>
-      <div class="dg-meta">${mods.length>1?mods.length+' modulos · ':''}${totalL} aulas</div>
+      <div class="dg-meta">${mods.length>1?mods.length+' módulos · ':''}${totalL} aulas</div>
       <div class="dg-prog"><div class="dg-prog-fill" style="width:${pct}%;background:${window.getModColor(color)}"></div></div>
     </div>`;
   });

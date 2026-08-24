@@ -32,7 +32,8 @@ const DISCIPLINES={
   espanhol:{label:'Espanhol',icon:'🇪🇸',order:27},
   investimentos:{label:'Investimentos',icon:'📈',order:28},
   produtividade:{label:'Produtividade',icon:'⚡',order:29},
-  trader:{label:'Trader: Mercado Futuro',icon:'📊',order:30}
+  trader:{label:'Trader: Mercado Futuro',icon:'📊',order:30},
+  apostas:{label:'Apostas x Mercado',icon:'🎲',order:31}
 };
 const COLOR_MAP={
   sage:'var(--sage)',sky:'var(--sky)',honey:'var(--honey)',
@@ -56,7 +57,8 @@ const DISC_ACCENT={
   empreendedorismo:'coral',tributario:'sage',trabalhista:'honey',marketing:'sky',sustentabilidade:'mint',
   espanhol:'coral',
   investimentos:'mint',produtividade:'lavender',
-  trader:'honey'
+  trader:'honey',
+  apostas:'coral'
 };
 function setDiscAccent(disc){
   const color=DISC_ACCENT[disc]||'sage';

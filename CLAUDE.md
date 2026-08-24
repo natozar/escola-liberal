@@ -2,7 +2,7 @@
 
 ## Identidade do Projeto
 
-Plataforma PWA educacional para adultos brasileiros que não tiveram acesso a educação básica de qualidade. 31 disciplinas, 194 módulos, 1.940 aulas interativas. Público: adultos 18+. Tagline: "A educação que a escola deveria ter dado." Bilíngue PT/EN (com `history` em CLIL — American History em inglês). Gratuita. Offline-first. Gamificação completa. Criada por Renato Rodrigues (Ribeirão Preto/SP).
+Plataforma PWA educacional para adultos brasileiros que não tiveram acesso a educação básica de qualidade. 32 disciplinas, 200 módulos, 2.000 aulas interativas. Público: adultos 18+. Tagline: "A educação que a escola deveria ter dado." Bilíngue PT/EN (com `history` em CLIL — American History em inglês). Gratuita. Offline-first. Gamificação completa. Criada por Renato Rodrigues (Ribeirão Preto/SP).
 
 **Domínio:** escolaliberal.com.br
 **Repo:** github.com/natozar/escola-liberal
@@ -19,7 +19,7 @@ Plataforma PWA educacional para adultos brasileiros que não tiveram acesso a ed
 | Backend | Supabase (auth, database, realtime sync) |
 | Pagamentos | Stripe (checkout via Edge Functions) |
 | IA | API Anthropic (Claude) — tutor + quiz generator |
-| PWA | Service Worker v235 (network-first + stale-while-revalidate + cache-first) |
+| PWA | Service Worker v243 (network-first + stale-while-revalidate + cache-first) |
 | Testes | Playwright + html-validate + Lighthouse + Axe |
 | CI/CD | GitHub Actions → GitHub Pages |
 
@@ -743,8 +743,8 @@ Deploy → SW novo detectado (polling 60s)
 - **gen-integrity.mjs:** parametrizado para aceitar dir/output via CLI args.
 - SW v161
 
-### Curriculo (estado atual pos-auditoria 2026-04-25, atualizado 2026-08-21)
-- 31 disciplinas, 194 modulos total, 1.940 aulas. 6 modulos por disciplina em 30 delas; `trader` tem 14 (aprofundamento de 2026-08-21)
+### Curriculo (estado atual pos-auditoria 2026-04-25, atualizado 2026-08-23)
+- 32 disciplinas, 200 modulos total, 2.000 aulas. 6 modulos por disciplina em 31 delas; `trader` tem 14 (aprofundamento de 2026-08-21)
 - `historia` (BR, PT) e `history` (EUA, EN/CLIL) sao disciplinas distintas DELIBERADAMENTE (nao bug)
 - Sequencia entre modulos controlada por campo `order` em cada modulo (fallback: idx do arquivo)
 - IDs unicos garantidos (script `scripts/editorial-fixes.mjs` valida)
@@ -1127,6 +1127,70 @@ Os defeitos corrigidos nos posts voltariam no proximo artigo gerado. Correcao no
   servidor local, `B8` esperando `overscroll-behavior:contain`).
 - SW v241 -> **v242** (o v241 ja tinha sido consumido pelo commit do blog no mesmo dia; rebase antes do
   bump para nao colidir). `skipWaiting` conferido: continua apenas no message handler.
+
+### Concluido nesta sessao (2026-08-23 — Disciplina Apostas x Mercado, mod-194 a 199)
+- **Nova disciplina `apostas` ("Apostas x Mercado" 🎲, accent `coral`, `order:31` — ultima do grid).** Fecha a
+  paridade que o Renato pediu: o currículo sai de 31 para **32 disciplinas / 200 modulos / 2.000 aulas**.
+- 6 modulos novos: mod-194 a mod-199 (60 aulas, ~217KB, media ~3.700 chars/aula, 11 diagramas SVG):
+  - mod-194 `apostas-como-a-casa-ganha` — o que e uma aposta, probabilidade implicita (1/odd), overround e
+    margem, margem por tipo de mercado e o acumulo nas combinacoes, RTP e o decaimento por rodada, o livro
+    equilibrado, lei dos grandes numeros, por que a hipotese de manipulacao e dispensavel, bonus/rollover/
+    encerramento antecipado/aposta gratis, e a simulacao de mil apostas
+  - mod-195 `apostas-cassino-bets-e-tigrinho` — azar x habilidade, o sorteio antes da animacao, retorno menor
+    que a aposta apresentado como premio, jogo de multiplicador (expectativa igual em qualquer ponto de saida),
+    quase-ganhar, roleta/bicho/loteria e custo por hora, por que todo sistema quebra (linearidade da esperanca),
+    afiliacao por participacao no resultado, Lei 14.790/2023, sinais de risco e ferramentas de controle
+  - mod-196 `apostas-o-que-e-um-mercado` — leilao de duas pontas x preco publicado, quem esta do outro lado,
+    funcao economica (Mises, Hayek), as tres somas, custo de transacao x margem de casa, ausencia de odd,
+    liquidez, camara de compensacao e conduta proibida, investir/especular/apostar, teste dos cinco criterios
+  - mod-197 `apostas-esperanca-matematica` — esperanca em uma linha, por que esforco nao corrige expectativa
+    negativa, onde ela pode ser positiva, o que e vantagem de verdade, custo, variancia, tamanho de amostra,
+    risco de ruina (banca maior piora a chance de dobrar) e dimensionamento de exposicao (Kelly devolve zero
+    quando nao ha vantagem)
+  - mod-198 `apostas-a-mente-do-apostador` — falacia do jogador (a lei dilui, nao corrige), ilusao de controle,
+    memoria seletiva, vies de sobrevivencia, reforco variavel, aversao a perda e custo afundado, contabilidade
+    mental, a escalada em fases, antecipacao no sistema de recompensa, e compromissos previos
+  - mod-199 `apostas-decidindo-com-metodo` — mapa do orcamento, custo de oportunidade, renda variavel entre
+    aposta e reserva, onde aprender muda o resultado, quanto custa uma competencia, sinais de fraude, leitura
+    critica de resultado alheio, regras escritas, criterio de parada e o plano de uma pagina
+- **A tese foi ajustada antes de escrever.** O pedido original dizia que "trade basta ter o aprendizado e
+  aplicar". A metade correta (a casa monta a odd com margem embutida, entao a expectativa e negativa POR
+  CONSTRUCAO e competencia nao muda o sinal) virou o eixo da disciplina. A outra metade nao foi escrita: ela
+  contradiria o mod-180 aula 9 (estudo da FGV) e entraria no perimetro das Res. CVM 19, 20 e 21/2021. A formula
+  usada no fecho do mod-199: **na aposta a matematica trabalha contra por construcao; no mercado ela e neutra
+  por construcao, e quem decide o sinal sao custo, concorrencia e comportamento — aprender e necessario e nao
+  suficiente.**
+- **REGRA EDITORIAL da disciplina: ensina a ARITMETICA DA CASA, nunca a estrategia de aposta.** Zero casa,
+  plataforma, site ou jogo nomeado; zero link ou contato; zero odd real; zero orientacao de como apostar;
+  todos os valores declarados como ficticios. Caixa `.lesson-warn` completa na aula 1 de cada modulo (conteudo
+  educacional + expectativa negativa por construcao + 18 anos) e versao curta em toda aula que descreve mecanica.
+- **`termos.html` ganhou a secao 8-B — Conteudo sobre Apostas e Jogos de Azar**: finalidade educacional,
+  expectativa negativa declarada, ausencia de vinculo comercial ou afiliacao com operadores, restricao etaria,
+  ressalva de que o conteudo de saude nao substitui profissional, e nota de que a regulamentacao citada pode
+  mudar. Fecha com encaminhamento a rede publica de saude mental e ao CVV 188.
+- **`scripts/qa-apostas.mjs`** (novo): linter da disciplina, na familia do `qa-trader.mjs`. Alem de schema, HTML
+  balanceado e quiz, checa: aviso acentuado e completo na aula 1, ausencia de linguagem de incentivo (com guarda
+  de negacao), ausencia de endereco/contato no conteudo, valores em reais declarados como exemplo, SVG dentro de
+  `.lesv-fig`, texto de SVG >= 11px e cor de SVG so por variavel que existe no `app.css`.
+  Rodar: `node scripts/qa-apostas.mjs`. Resultado: 60 aulas, **zero erros e zero avisos**.
+- **`qa/tests/15-trader-responsivo.spec.js` virou parametrizavel** em vez de duplicado: `QA_MOD_INI`,
+  `QA_MOD_FIM` e `QA_MIN_SVG` por env (defaults 180/193/20, o comportamento antigo). A guarda de vacuidade que
+  exigia 140 aulas passou a derivar da faixa. O relatorio agora sai como `responsivo-<ini>-<fim>.json`.
+  Rodada da disciplina nova: `QA_MOD_INI=194 QA_MOD_FIM=199 QA_MIN_SVG=11` — 60 aulas x 5 larguras, 3.128
+  elementos, 11 SVGs, 95 textos de SVG, 56 tabelas, 11 figuras rolaveis, **zero achados**. Regressao na faixa
+  do trader com os defaults: **zero achados**, 5 passes.
+- **Dois achados corrigidos** antes do verde: texto do rodape do diagrama de Kelly (mod-197 aula 9) saindo por
+  baixo do viewBox, e a nota do grafico de custo de oportunidade (mod-199 aula 2) estourando os 640px de
+  largura — quebrada em duas linhas.
+- **Fiacao:** `src/core/disciplines.js` (DISCIPLINES + DISC_ACCENT), `lessons/index.json` via
+  `scripts/append-index.mjs 194..199` (200 entradas), card da disciplina e entrada `Course` no itemList JSON-LD
+  do `index.html` (7/7 blocos validos), contagens **32/200/2.000** propagadas em 153 arquivos (528
+  substituicoes; anos como "1940" preservados, e os 2 rascunhos que ainda diziam "800+ aulas" corrigidos),
+  `lessons/integrity.json` regenerado (201 arquivos). SW v242 -> **v243**, `skipWaiting` conferido: continua
+  apenas no message handler.
+- **Nao feito de proposito:** pagina de divulgacao propria (`apostas.html`, no molde de `trader.html`) e pecas
+  sociais. A disciplina entra pelo card da LP e pelo app. E a proxima peca obvia se o Renato quiser trafego de
+  busca sobre "bets", que e o assunto de maior volume do publico-alvo hoje.
 
 ## Jogo "Cidade Livre" (jogo.html) — 2026-08-08/09
 
