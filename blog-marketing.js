@@ -73,6 +73,7 @@
     'voto-como-verificar-noticia-eleitoral': { title: 'Verificação em 5 Minutos', tag: 'Cidadania', desc: 'O kit básico pra checar antes de acreditar — ou compartilhar' },
     'voto-competencia-de-cada-cargo-eleitoral': { title: 'A Promessa Fora do Cargo', tag: 'Cidadania', desc: 'O detector de promessa impossível — competência antes de simpatia' },
     'voto-competencia-do-cargo-e-promessa': { title: 'Competência vs Promessa', tag: 'Cidadania', desc: 'Prometer o que o cargo não pode entregar é impossível por definição' },
+    'voto-culto-a-personalidade-na-politica': { title: 'O Salvador da Pátria', tag: 'Cidadania', desc: 'Messianismo político: o padrão que se repete em todos os espectros' },
     'voto-custo-de-oportunidade-no-governo': { title: 'Custo de Oportunidade', tag: 'Cidadania', desc: 'Cada real no projeto A é um real que não vai para o B' },
     'voto-de-onde-vem-o-dinheiro-publico': { title: 'De Onde Vem o Dinheiro Público', tag: 'Cidadania', desc: 'Governo não gera receita do nada — alguém sempre pagou antes' },
     'voto-diferenca-deputado-estadual-e-federal': { title: 'Deputado Estadual × Deputado Federal', tag: 'Cidadania', desc: 'A diferença que quase ninguém sabe explicar' },
