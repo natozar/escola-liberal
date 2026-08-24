@@ -6017,7 +6017,7 @@
       ],
       "targetWordCount": 1500,
       "priority": 39,
-      "status": "drafted",
+      "status": "published",
       "relatedSlugs": [
         "como-escolher-candidato"
       ],
@@ -6026,7 +6026,8 @@
       "votoLesson": 8,
       "draftedAt": "2026-07-15T12:00:00.000Z",
       "reviewScore": 8,
-      "reviewNotes": "Conteudo curado (nao-IA-generico), neutralidade verificada."
+      "reviewNotes": "Conteudo curado (nao-IA-generico), neutralidade verificada.",
+      "publishedAt": "2026-08-24T12:38:13.295Z"
     },
     {
       "slug": "voto-como-se-proteger-de-manipulacao-eleitoral",
