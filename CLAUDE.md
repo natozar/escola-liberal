@@ -1188,6 +1188,20 @@ Os defeitos corrigidos nos posts voltariam no proximo artigo gerado. Correcao no
   substituicoes; anos como "1940" preservados, e os 2 rascunhos que ainda diziam "800+ aulas" corrigidos),
   `lessons/integrity.json` regenerado (201 arquivos). SW v242 -> **v243**, `skipWaiting` conferido: continua
   apenas no message handler.
+- **Achado colateral da revisao, corrigido:** o cron `Daily Voto Consciente Article` falhava desde 23/08 com
+  "1 artigo(s) fora do ARTICLES_MAP". O post `voto-culto-a-personalidade-na-politica` foi publicado em `51fe360`
+  com card no `blog.html` e entrada no `sitemap.xml`, mas sem a linha no `ARTICLES_MAP` do `blog-marketing.js` —
+  entao nao renderizava "Continue aprendendo" nem o card de disciplina. O verificador de quatro fontes escrito na
+  sessao anterior pegou e bloqueou o deploy, como devia. Entrada acrescentada no padrao das vizinhas; verificador
+  volta a passar (67 artigos em sincronia) e o post renderiza 4 relacionados + card de disciplina + 4 links pro app.
+  SW v243 -> **v244** (blog-marketing.js esta no CORE_ASSETS). Commit `bfa8779`.
+- **Deploy conferido em producao:** Pages e `Build, Deploy & QA` verdes nos dois commits. Em escolaliberal.com.br:
+  `index.json` com 200/32/2.000, **os 201 arquivos do manifesto conferidos um a um contra o que o servidor entrega**
+  (zero divergencia — a armadilha de CRLF fica fechada pelo `.gitattributes`), card na LP, secao 8-B nos termos,
+  SW v244 e `skipWaiting` so no message handler.
+- **`scripts/qa-apostas.mjs` NAO esta versionado**, porque `scripts/` esta no `.gitignore` e o `qa-trader.mjs`
+  tambem vive so local — mantive a consistencia em vez de mudar a politica do repo por conta propria. Se o Renato
+  quiser rastrear os linters de disciplina, e um `git add -f` nos dois.
 - **Nao feito de proposito:** pagina de divulgacao propria (`apostas.html`, no molde de `trader.html`) e pecas
   sociais. A disciplina entra pelo card da LP e pelo app. E a proxima peca obvia se o Renato quiser trafego de
   busca sobre "bets", que e o assunto de maior volume do publico-alvo hoje.
