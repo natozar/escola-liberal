@@ -276,7 +276,8 @@ export async function boot(){
   // A última condição espelha o initOnboard (adult + ageVerifiedAt = onboarding escondido):
   // sem ela, quem verifica idade e PULA o nome (opcional) reabria o app num dashboard
   // não-renderizado, pois nem o initOnboard nem este gate chamavam goDash.
-  if((window.DEMO_MODE && window.OFFLINE_MODE) || (window.DEMO_MODE && window.S.ageGroup==='adult') || window.S.name!=='Aluno' || (window.S.ageGroup==='adult' && window.S.ageVerifiedAt)){
+  // Nome preenchido NÃO prova idade (o login Google também grava S.name): exigir sempre ageGroup==='adult'.
+  if((window.DEMO_MODE && window.OFFLINE_MODE) || (window.DEMO_MODE && window.S.ageGroup==='adult') || (window.S.name!=='Aluno' && window.S.ageGroup==='adult') || (window.S.ageGroup==='adult' && window.S.ageVerifiedAt)){
     document.getElementById('onboard').style.display='none';
     window.goDash();
   }

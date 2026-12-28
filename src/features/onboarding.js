@@ -197,6 +197,8 @@ function _initProfileStep(){
     }).join('');
   }
   var nameInput=document.getElementById('obName');
+  // Conta Google ou usuário antigo já tem nome: pré-preencher em vez de perder
+  if(nameInput&&!nameInput.value&&window.S.name&&window.S.name!=='Aluno')nameInput.value=window.S.name;
   if(nameInput)nameInput.focus();
 }
 
@@ -232,8 +234,8 @@ function obSkip(){
     if(errEl){errEl.textContent='Por favor, confirme sua idade para continuar.';errEl.style.display='block'}
     return;
   }
-  // Age verified, skipping profile step
-  window.S.name='Aluno';window.S.avatar='🧑‍🎓';
+  // Age verified, skipping profile step (mantém nome/avatar que já existiam)
+  window.S.name=window.S.name||'Aluno';window.S.avatar=window.S.avatar||'🧑‍🎓';
   window.save();_hideOnboard();
 }
 
