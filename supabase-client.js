@@ -384,7 +384,7 @@ async function mergeLocalToCloud() {
     const profileUpdate = {
       name: localState.name || 'Aluno',
       avatar: localState.avatar || '🧑‍🎓',
-      onboarding_done: localState.name !== 'Aluno',
+      onboarding_done: localState.ageGroup === 'adult' && !!localState.ageVerifiedAt,
       theme: localStorage.getItem('escola_theme') || 'dark',
       daily_goal: (typeof getDailyGoal === 'function' && getDailyGoal()?.target) ? getDailyGoal().target : 3,
       pin: localStorage.getItem('escola_pin') || null,

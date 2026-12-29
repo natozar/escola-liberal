@@ -73,16 +73,21 @@ function initOnboard(){
     document.getElementById('onboard').style.display='none';
     return;
   }
-  // Legacy user with name but no age verification → grandfather in as adult
-  if(window.S.name!=='Aluno'&&window.S.ageGroup==='adult'){
-    document.getElementById('onboard').style.display='none';
-    return;
-  }
-  // New user or unverified → show onboarding (age gate required)
+  // New user or unverified (inclui antigos marcados 'adult' sem data de confirmação) → show onboarding (age gate required)
   var bd=document.getElementById('obBirthDate');
   if(bd)bd.max=new Date().toISOString().slice(0,10);
   _initCpfMask();
   document.getElementById('onboard').style.display='';
+}
+
+// Limite de tempo: rede travada não pode prender o usuário em "Verificando..."
+const AGE_CHECK_TIMEOUT_MS=10000;
+function _comLimite(promessa,aoExpirar){
+  var timer;
+  var limite=new Promise(function(_,rejeitar){
+    timer=setTimeout(function(){if(aoExpirar)aoExpirar();rejeitar(new Error('tempo esgotado'))},AGE_CHECK_TIMEOUT_MS);
+  });
+  return Promise.race([promessa,limite]).finally(function(){clearTimeout(timer)});
 }
 
 // Step 1 → verify age via CPF (Serpro API) with birth date cross-check
@@ -126,16 +131,18 @@ async function obVerifyAge(){
   var apiVerified=false;
   try{
     if(!window.OFFLINE_MODE&&typeof window.sbClient!=='undefined'&&window.sbClient){
-      var session=await window.sbClient.auth.getSession();
+      var session=await _comLimite(window.sbClient.auth.getSession());
       var token=session?.data?.session?.access_token;
       if(token){
-        var resp=await fetch((window.SUPABASE_URL||'')+'/functions/v1/verify-age',{
+        var ctrl=new AbortController();
+        var consulta=fetch((window.SUPABASE_URL||'')+'/functions/v1/verify-age',{
           method:'POST',
+          signal:ctrl.signal,
           headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
           body:JSON.stringify({cpf:cpfRaw,birthDate:bdVal,cpfHash:cpfHash})
-        });
-        if(resp.ok){
-          var result=await resp.json();
+        }).then(function(r){return r.ok?r.json():null});
+        var result=await _comLimite(consulta,function(){ctrl.abort()});
+        if(result){
           if(result.fallback){
             // API not configured — use self-declaration fallback
             method='self_declaration_fallback';
@@ -151,11 +158,11 @@ async function obVerifyAge(){
   }catch(e){
     console.warn('[AgeGate] Serpro API error, using self-declaration fallback:',e.message);
     method='self_declaration_fallback';
+  }finally{
+    // Hide loading, show button
+    if(btn)btn.style.display='';
+    if(loading)loading.style.display='none';
   }
-
-  // Hide loading, show button
-  if(btn)btn.style.display='';
-  if(loading)loading.style.display='none';
 
   // Save results (LGPD: only hash, never raw CPF)
   window.S.birthYear=birth.getFullYear();
@@ -190,10 +197,12 @@ function _showObStep(stepId){
 
 // Initialize profile step (avatar picker)
 function _initProfileStep(){
+  // Quem já tinha avatar continua com ele se não escolher outro
+  if(window.S.avatar)obAvatar=window.S.avatar;
   var avatarsEl=document.getElementById('obAvatars');
   if(avatarsEl){
-    avatarsEl.innerHTML=AVATARS.map(function(a,i){
-      return'<div class="onboard-av'+(i===0?' selected':'')+'" onclick="selectAvatar(\''+a+'\',this)">'+a+'</div>';
+    avatarsEl.innerHTML=AVATARS.map(function(a){
+      return'<div class="onboard-av'+(a===obAvatar?' selected':'')+'" onclick="selectAvatar(\''+a+'\',this)">'+a+'</div>';
     }).join('');
   }
   var nameInput=document.getElementById('obName');
