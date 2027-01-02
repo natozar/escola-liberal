@@ -201,18 +201,8 @@ async function onSignIn(user) {
     }
     if (typeof save === 'function') save();
 
-    // Se o onboarding está visível e o nome já foi preenchido pelo Google,
-    // pular step 1 automaticamente (evita pedir nome/email de novo)
-    if (S.name && S.name !== 'Aluno') {
-      var obEl = document.getElementById('onboard');
-      var step1 = document.getElementById('obStep1');
-      if (obEl && obEl.style.display !== 'none' && step1 && step1.classList.contains('active')) {
-        // Skip step 1 → go to step 2
-        step1.classList.remove('active');
-        var step2 = document.getElementById('obStep2');
-        if (step2) step2.classList.add('active');
-      }
-    }
+    // NÃO avançar o onboarding aqui: o passo 1 é a verificação de idade (18+) e
+    // login não a substitui. O nome do Google é pré-preenchido no passo do perfil.
   }
 
   // Carregar plano do usuário
@@ -394,7 +384,7 @@ async function mergeLocalToCloud() {
     const profileUpdate = {
       name: localState.name || 'Aluno',
       avatar: localState.avatar || '🧑‍🎓',
-      onboarding_done: localState.name !== 'Aluno',
+      onboarding_done: localState.ageGroup === 'adult' && !!localState.ageVerifiedAt,
       theme: localStorage.getItem('escola_theme') || 'dark',
       daily_goal: (typeof getDailyGoal === 'function' && getDailyGoal()?.target) ? getDailyGoal().target : 3,
       pin: localStorage.getItem('escola_pin') || null,

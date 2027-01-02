@@ -16,7 +16,7 @@ const SEED = {
     origin: BASE_URL,
     localStorage: [
       { name: 'escola_v2', value: JSON.stringify({
-          name: 'QA Bot', avatar: '🤖', ageGroup: 'adult',
+          name: 'QA Bot', avatar: '🤖', ageGroup: 'adult', ageVerifiedAt: 1,
           onboardingDone: true, xp: 0, done: {}, quiz: {},
           theme: 'dark', consentLGPD: true
         }) },
